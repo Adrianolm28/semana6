@@ -1,0 +1,276 @@
+/* =========================================================
+estilos.css - Semana 7
+Hoja externa que controla el diseño de todas las páginas.
+========================================================= */
+/* Reset básico para controlar márgenes y cálculo de tamaños */
+* {
+box-sizing: border-box;
+}
+html {
+font-size: 16px; /* Base para unidades rem */
+}
+body {
+margin: 0;
+font-family: Arial, Helvetica, sans-serif;
+line-height: 1.6;
+color: #263238;
+background-color: #f4f7fb;
+}
+/* Contenedor general reutilizable */
+.contenedor {
+width: 90%;
+max-width: 1100px;
+margin: 0 auto;
+}
+.pagina {
+padding: 2rem 0;
+}
+/* =========================
+Menú cargado desde menu.html
+========================= */
+.menu-principal {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 1rem;
+background-color: #1f4e79;
+padding: 1rem 5%;
+position: sticky;
+top: 0;
+z-index: 10;
+}
+.logo {
+color: white;
+font-weight: bold;
+text-decoration: none;
+font-size: 1.2rem;
+}
+.menu-lista {
+display: flex;
+gap: 1rem;
+list-style: none;
+margin: 0;
+padding: 0;
+}
+.menu-lista a {
+color: white;
+text-decoration: none;
+padding: .5rem .75rem;
+border-radius: .5rem;
+}
+/* Pseudoclase: efecto al pasar el mouse */
+.menu-lista a:hover {
+background-color: #b5121b;
+}
+/* =========================
+Portada con unidades viewport
+========================= */
+.hero {
+min-height: 80vh; /* 80% de la altura visible */
+width: 100%;
+display: flex;
+align-items: center;
+justify-content: center;
+text-align: center;
+color: white;
+background: linear-gradient(rgba(31,78,121,.85), rgba(31,78,121,.85)), url('../assets/banner.svg');
+background-size: cover;
+background-position: center;
+padding: 2rem;
+}
+.hero h1 {
+font-size: clamp(2rem, 5vw, 4rem); /* Texto fluido */
+margin-bottom: 1rem;
+}
+.hero p {
+font-size: 1.25rem;
+max-width: 720px;
+}
+.boton {
+display: inline-block;
+border: none;
+background-color: #b5121b;
+color: white;
+padding: 1rem 1.5rem;
+border-radius: .75rem;
+text-decoration: none;
+cursor: pointer;
+font-size: 1rem;
+}
+.boton:hover {
+background-color: #8f0e15;
+}
+.boton-secundario {
+background-color: #1f4e79;
+}
+/* =========================
+Tarjetas y columnas con Flexbox
+========================= */
+.intro {
+margin: 2rem 0;
+}
+.tarjetas {
+display: flex;
+flex-wrap: wrap;
+gap: 1rem;
+margin-bottom: 2rem;
+}
+.tarjeta {
+flex: 1 1 260px; /* grow, shrink, basis */
+background-color: white;
+border: 1px solid #d6dee8;
+border-radius: 1rem;
+padding: 1.25rem;
+box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+.importante {
+border-left: 6px solid #b5121b;
+}
+.grid-dos-columnas {
+display: flex;
+gap: 1.5rem;
+align-items: stretch;
+}
+.grid-dos-columnas > article {
+flex: 1;
+background-color: white;
+padding: 1.25rem;
+border-radius: 1rem;
+box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+/* Imagen responsiva */
+.img-responsiva {
+max-width: 100%;
+height: auto;
+border-radius: 1rem;
+border: 3px solid #d6dee8;
+}
+.texto-responsivo {
+font-size: 1.2rem;
+}
+.aviso {
+margin-top: 1.5rem;
+background-color: #fff3cd;
+border: 1px solid #f3d37a;
+padding: 1rem;
+border-radius: .75rem;
+}
+/* Video responsivo en proporción 16:9 */
+.video-contenedor {
+position: relative;
+width: 100%;
+padding-bottom: 56.25%; /* 16:9 */
+height: 0;
+overflow: hidden;
+border-radius: 1rem;
+box-shadow: 0 4px 12px rgba(0,0,0,.12);
+}
+.video-contenedor iframe {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+border: 0;
+}
+.orientacion {
+margin-top: 2rem;
+padding: 1rem;
+border-radius: .75rem;
+background-color: #e8f5e9;
+}
+/* Formulario y selectores de atributo */
+.formulario {
+display: flex;
+flex-direction: column;
+gap: .75rem;
+max-width: 620px;
+background-color: white;
+padding: 1.5rem;
+border-radius: 1rem;
+box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+input[type="text"],
+input[type="email"],
+textarea {
+width: 100%;
+padding: .8rem;
+border: 1px solid #aebdcc;
+border-radius: .5rem;
+font: inherit;
+}
+input:focus,
+textarea:focus {
+outline: 3px solid rgba(31,78,121,.25);
+border-color: #1f4e79;
+}
+.pie {
+background-color: #263238;
+color: white;
+text-align: center;
+padding: 1.25rem;
+margin-top: 2rem;
+}
+.destacado {
+    background-color: #fff3cd;
+    padding: 10px;
+    border-left: 5px solid #ffc107;
+    font-weight: bold;
+}
+/* =========================
+Media Queries
+========================= */
+/* Pantallas medianas: tablets */
+@media screen and (max-width: 768px) {
+.menu-principal {
+flex-direction: column;
+align-items: flex-start;
+}
+.menu-lista {
+flex-direction: column; /* Menú vertical */
+width: 100%;
+}
+.menu-lista a {
+display: block;
+}
+.grid-dos-columnas {
+flex-direction: column; /* Dos columnas pasan a una */
+}
+.texto-responsivo {
+font-size: 1rem;
+}
+}
+/* Pantallas pequeñas: celulares */
+@media screen and (max-width: 480px) {
+.hero {
+min-height: 65vh;
+}
+.boton {
+padding: .65rem 1rem; /* Botón más pequeño */
+font-size: .9rem;
+}
+.solo-escritorio {
+display: none; /* Oculta contenido en móviles */
+}
+}
+/* Cambio por orientación */
+@media (orientation: landscape) {
+.orientacion {
+background-color: #e3f2fd;
+border-left: 6px solid #1f4e79;
+}
+}
+@media (orientation: portrait) {
+.orientacion {
+background-color: #f1f8e9;
+border-left: 6px solid #689f38;
+}
+}
+
+@media screen and (max-width: 900px) {
+    .menu-principal {
+        flex-direction: column;
+    }
+    .grid-dos-columnas {
+        flex-direction: column;
+    }
+}

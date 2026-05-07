@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- Viewport: hace que el diseño se ajuste al ancho del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/menu.js" defer></script>
+    <title>Servicios - Semana 7</title>
+</head>
+<body>
+    <div id="menu-container"></div>
+    <main class="contenedor pagina">
+        <h1>Elementos Responsivos</h1>
+        <section class="grid-dos-columnas">
+            <article>
+                <h2>Imagen responsiva</h2>
+                <p>La imagen usa max-width: 100% y height: auto para adaptarse al contenedor.</p>
+                <img class="img-responsiva" src="assets/banner.svg" alt="Ilustración de diseño
+            responsivo">
+            </article>
+            <article>
+                <h2>Texto responsivo</h2>
+                <p class="texto-responsivo">Este texto cambia su tamaño con unidades relativas y Media
+                Queries.</p>
+                <button class="boton boton-secundario">Botón adaptable</button>
+            </article>
+        </section>
+        <section class="solo-escritorio aviso">
+            <h2>Contenido visible solo en escritorio</h2>
+            <p>Este bloque se oculta en pantallas pequeñas mediante display: none.</p>
+        </section>
+    </main>
+    <footer class="pie"><p>Ejemplo de elementos adaptables</p></footer>
+    </body>
+</html>
